@@ -18,6 +18,12 @@ PY_FILES = $(shell find $(LIB_DIR) -type f -name "*.py")
 # Define target for all .mpy files in the build directory
 MPY_FILES = $(patsubst $(LIB_DIR)/%.py,$(BUILD_DIR)/%.mpy,$(PY_FILES))
 
+# Find all files in lib directory to copy (only if lib directory exists)
+LIB_FILES = $(shell if [ -d "lib" ]; then find lib -type f 2>/dev/null; fi)
+
+# Define target for copied lib files in the build directory
+COPIED_LIB_FILES = $(patsubst lib/%,$(BUILD_DIR)/%,$(LIB_FILES))
+
 
 # TARGETS -----------------------------------------------------------------
 
@@ -38,7 +44,7 @@ update-stubs:
 	pip install --upgrade --force-reinstall git+https://github.com/eps-works/sdk-stubs.git --target $(TYPINGS_DIR)
 
 # Build
-build: check-mpy-cross $(MPY_FILES)
+build: check-mpy-cross $(MPY_FILES) $(COPIED_LIB_FILES)
 
 check-mpy-cross:
 	@if [ ! -f "$(MPY_CROSS)" ]; then \
@@ -51,6 +57,12 @@ $(BUILD_DIR)/%.mpy: $(LIB_DIR)/%.py
 	@mkdir -p $(dir $@)
 	@echo "Compiling $< to $@"
 	$(MPY_CROSS) -o $@ $<
+
+# Rule to copy files from lib directory to build directory
+$(BUILD_DIR)/%: lib/%
+	@mkdir -p $(dir $@)
+	@echo "Copying $< to $@"
+	@cp $< $@
 
 
 # Clean
