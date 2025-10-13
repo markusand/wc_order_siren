@@ -1,43 +1,50 @@
-# Micropython Project Template
+# 🚨 Order Alert Pro
 
-A template for projects using the Ardusimple SDK, a custom MicroPython firmware distribution with pre-installed utilities and hardware abstractions. The goal is to enhance developer experience (DX) and application development by integrating modern tooling like type hints, linter, formatter, testing and production build pipeline.
+An IoT siren system for WooCommerce stores. Instantly alert logistics staff when new orders arrive through remote WiFi control via the Blynk IoT platform.
 
-This template already contains stubs for extra modules shipped with the Ardusimple's firmware, as `utoml` and `sdk`.
+**Perfect for e-commerce fulfillment centers and warehouse operations** - never miss an order again!
 
-## Get Started
+## How It Works
 
-Start a new project using this template. Fill up the `pyproject.toml` file with the information of your project.
+Order Alert Pro connects your MicroPython-enabled device to WiFi and listens for triggers via Blynk's MQTT service. When a new WooCommerce order is placed, a request is sent to Blynk API that changes MQTT state and activates a relay-controlled siren in your logistics office, ensuring warehouse staff are immediately notified.
 
-Create and activate a virtual environment and setup the project
+### Features
+
+- 📡 **WiFi Connectivity** - Connects to your warehouse WiFi network
+- 🔔 **MQTT Integration** - Uses Blynk IoT platform for reliable remote control
+- ⚡ **Relay Control** - Drives sirens, buzzers, or LED indicators
+- ⏱️ **Configurable Duration** - Set custom alert timing
+- 🔄 **Auto-Reconnect** - Automatically handles connection drops
+- 🛠️ **Easy Configuration** - Simple TOML configuration file
+
+## Quick Setup
+
+### Development Environment
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-
 make setup
 ```
 
-Make sure to have [Black Formatter active](https://dev.to/adamlombard/how-to-use-the-black-python-code-formatter-in-vscode-3lo0) in your IDE.
+### Configure Your Device
 
-## Tests
+Create `config.toml` with your WiFi and Blynk credentials.
 
-Run tests with optional `-s` (do not capture stdout) and `-v` (verbose) flags.
+Set your desired siren duration.
 
-```bash
-# Activate virtual environment
-source .venv/bin/activate
+Connect relay to GPIO pin 5 (controls your siren/buzzer).
 
-pytest -s -v
-```
-
-## Build
-
-Your application can be compiled into `.mpy` files for better performance and memory usage when deployed on MicroPython devices.
-
-Be sure you have [mpy-cross](https://pypi.org/project/mpy-cross/) and Make installed.
+### Production Build
 
 ```bash
-make build
-make rebuild # Build a clean new version
-make clean-build  # Optional. Remove build directory
+make build    # Compile to .mpy files for better performance
 ```
+
+### Deploy
+
+Create a WooCommerce script that triggers an HTTP query to Blynl on new orders.
+
+Upload compiled files to siren controller.
+
+Install siren in logistics office and start receiving order alerts!
