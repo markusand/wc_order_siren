@@ -1,0 +1,12 @@
+ALARM_SECONDS = 5
+
+[wifi]
+ssid = "wifi"
+password = "************"
+
+[mqtt]
+broker = "blynk.cloud"
+port = 8883
+client = "esp8266-client"
+token = "**************"
+
