@@ -1,17 +1,17 @@
 [project]
-name = "sdk-starter-template"
-description = "Starter project template for the Ardusimple SDK"
-version = "0.1.0"
-keywords = ["micropython", "ardusimple", "sdk"]
+name = "wc-alarm-pro"
+description = "Instantly alert logistics staff when new orders at placed at the WooCommerce store."
+version = "1.0.0"
+keywords = ["micropython", "mqtt", "alarm", "siren", "logistics"]
 readme = "README.md"
 license = {file = "LICENSE"}
 authors = [
-  {name = "{name}", email = "{email@domain}"},
+  {name = "Marc Vilella", email = "mvilella@eps-works.com"},
 ]
 
 [project.urls]
-Repository = "https://github.com/{owner}/{project}"
-Issues = "https://github.com/{owner}/{project}/issues"
+Repository = "https://github.com/EPS-Works/wc-alert-pro"
+Issues = "https://github.com/EPS-Works/wc-alert-pro/issues"
 
 [tool.pyright]
 include = ["src"]
