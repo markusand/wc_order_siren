@@ -1,4 +1,4 @@
-"""Led class"""
+"""Relay class"""
 
 from time import sleep
 from machine import Pin

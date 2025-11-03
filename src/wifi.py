@@ -1,4 +1,4 @@
-""" fdsfd """
+"""WiFi class"""
 
 from machine import Pin
 from time import sleep
@@ -7,7 +7,7 @@ from network import WLAN, STA_IF
 CONNECTION_ATTEMPTS = const(5)
 
 class WiFi:
-    """ fdsfd """
+    """WiFi class"""
     _wlan: WLAN
 
     def __init__(self, ssid: str, password: str):
@@ -31,11 +31,11 @@ class WiFi:
 
     @property
     def ip(self):
-        """ fdsfd """
+        """Return IP address"""
         ip, *_ = self._wlan.ifconfig()
         return ip
 
     def disconnect(self):
-        """ fdsfd """
+        """Disconnect from WiFi"""
         self._wlan.disconnect()
         self._wlan.active(False)

@@ -1,7 +1,7 @@
 """Blynk MQTT client"""
 
 from typing import Callable, Dict
-from umqtt.simple import MQTTClient # pylint: disable=no-name-in-module
+from umqtt.simple import MQTTClient # type:ignore pylint: disable=no-name-in-module
 
 Handler = Callable[[bytes], None]
 
