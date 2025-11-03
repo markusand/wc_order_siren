@@ -9,6 +9,8 @@ from blynk import BlynkMqtt
 from relay import Relay
 from led import Led
 
+CONNECTION_ATTEMPTS = const(10)
+
 def main():
     """Main function"""
     config = load_config("config.toml")
@@ -24,7 +26,7 @@ def main():
 
     print("Connecting to WiFi...", end="")
     led.blink(period=2000)
-    wifi = WiFi(**config.get("wifi", {}))
+    wifi = WiFi(**config.get("wifi", {}), attempts=CONNECTION_ATTEMPTS)
     led.halt()
     print(f"Done! IP: {wifi.ip}")
 
