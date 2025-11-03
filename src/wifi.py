@@ -1,6 +1,5 @@
 """WiFi class"""
 
-from machine import Pin
 from time import sleep
 from network import WLAN, STA_IF
 
@@ -15,19 +14,12 @@ class WiFi:
         self._wlan.active(True)
         self._wlan.connect(ssid, password)
 
-        led = Pin(2, Pin.OUT)
-        led.value(1) # Led off (inverted logic)
-
         attempts = 0
         while not self._wlan.isconnected():
-            led.value(not led.value())
             sleep(1)
             attempts += 1
             if attempts >= CONNECTION_ATTEMPTS:
-                led.value(0)
                 raise OSError("WiFi connection failed")
-
-        led.value(1)
 
     @property
     def ip(self):
