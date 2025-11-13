@@ -47,4 +47,7 @@ Create a WooCommerce script that triggers an HTTP query to Blynl on new orders.
 
 Upload compiled files to siren controller.
 
+> [!WARNING]
+> Upload `main.py`, not `main.mpy`, as micropython does not execute compiled main on boot.
+
 Install siren in logistics office and start receiving order alerts!
